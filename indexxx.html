@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTZ — El Juego en Tus Manos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;1,400&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --red: #e31a1a;
+    --yellow: #f5c400;
+    --blue: #3a8fd1;
+    --green: #2ecc71;
+    --white: #f5f0eb;
+    --gray: #1a1a1a;
+    --mid: #2a2a2a;
+    --light: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--black);
+    border-bottom: 3px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 68px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .logo span { color: var(--red); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0.25rem 0.7rem;
+  }
+  .live-dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.2s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--red);
+    overflow: hidden;
+    padding: 0.5rem 0;
+  }
+  .ticker-inner {
+    display: flex;
+    animation: ticker 50s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-inner span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0 2.5rem;
+    color: #fff;
+  }
+  .ticker-inner span::before { content: '▸ '; color: var(--yellow); }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    background: var(--gray);
+    border-bottom: 1px solid #222;
+    display: flex;
+    align-items: stretch;
+    padding: 0 2.5rem;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+    padding: 1rem 2rem;
+    border: none;
+    background: transparent;
+    color: var(--light);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active { color: var(--white); }
+  .tab-btn[data-tab="inicio"].active   { border-color: var(--red); }
+  .tab-btn[data-tab="futbol"].active   { border-color: #4caf50; }
+  .tab-btn[data-tab="nba"].active      { border-color: #e87722; }
+  .tab-btn[data-tab="nfl"].active      { border-color: #013369; border-color: #6fa8dc; }
+
+  .tab-btn .emoji { font-size: 1rem; }
+
+  /* ── TAB PANELS ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 88vh;
+    min-height: 520px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4rem;
+    background: linear-gradient(135deg, #0a0a0a 55%, #1a0000 100%);
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--red);
+  }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-tag::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--red); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 0.92; letter-spacing: 0.02em;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero-title .hl { color: var(--red); }
+  .hero-desc { font-size: 1rem; color: #aaa; line-height: 1.65; max-width: 420px; margin-bottom: 2rem; }
+  .hero-right { position: relative; overflow: hidden; }
+  .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(25%); transition: transform 8s ease; }
+  .hero-right:hover img { transform: scale(1.04); }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(10,10,10,0.5) 0%, transparent 40%);
+    z-index: 1;
+  }
+  .score-badge {
+    position: absolute; bottom: 2rem; right: 2rem;
+    background: var(--red); padding: 0.9rem 1.4rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem; letter-spacing: 0.05em; z-index: 2; line-height: 1;
+  }
+  .score-badge small {
+    display: block; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.15rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .sec-hdr {
+    display: flex; align-items: baseline; gap: 1rem;
+    padding: 3rem 2.5rem 1.25rem;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 0.07em;
+  }
+  .sec-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--red);
+    border: 1px solid var(--red); padding: 0.2rem 0.6rem;
+  }
+  .sec-tag.nba { color: #e87722; border-color: #e87722; }
+  .sec-tag.nfl { color: #6fa8dc; border-color: #6fa8dc; }
+  .sec-tag.futbol { color: #4caf50; border-color: #4caf50; }
+  .sec-tag.opinion { color: #a78bfa; border-color: #a78bfa; }
+
+  /* ── CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; background: #111; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; padding: 2px; background: #111; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 2px; background: #111; }
+  .span-2 { grid-column: span 2; }
+
+  .card {
+    background: var(--black);
+    display: flex; flex-direction: column;
+    cursor: pointer; overflow: hidden;
+  }
+  .card:hover .c-img img { transform: scale(1.05); }
+
+  .c-img { position: relative; overflow: hidden; aspect-ratio: 16/9; }
+  .c-img.tall { aspect-ratio: 16/8; }
+  .c-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(15%); transition: transform 0.5s ease; }
+  .c-img::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 65%;
+    background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 100%);
+  }
+
+  .sport-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.22rem 0.6rem; z-index: 2; color: #fff;
+  }
+  .sb-futbol { background: #2e7d32; }
+  .sb-nba    { background: #b84800; }
+  .sb-nfl    { background: #013369; }
+  .sb-champ  { background: #7b1fa2; }
+
+  .c-score {
+    position: absolute; bottom: 1rem; right: 1rem;
+    background: rgba(0,0,0,0.82); border: 1px solid var(--red);
+    padding: 0.3rem 0.75rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.35rem;
+    color: var(--white); z-index: 2; letter-spacing: 0.05em;
+  }
+
+  .c-body { padding: 1.4rem 1.5rem 1.8rem; flex: 1; }
+  .c-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 0.55rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .c-type::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.25; }
+  .t-info { color: var(--yellow); }
+  .t-opinion { color: #a78bfa; }
+  .t-previa { color: #7cc8f0; }
+
+  .c-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; line-height: 1.2;
+    color: var(--white); margin-bottom: 0.7rem;
+  }
+  .c-text {
+    font-size: 0.87rem; color: #999; line-height: 1.65;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .c-foot {
+    padding: 0.7rem 1.5rem; border-top: 1px solid #191919;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .c-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--light);
+  }
+  .c-arrow { color: var(--red); font-size: 1rem; transition: transform 0.2s; }
+  .card:hover .c-arrow { transform: translateX(4px); }
+  .c-author {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--red);
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+  .c-author::before { content: '✍'; font-size: 0.7rem; }
+
+  /* ── OPINION CARDS ── */
+  .op-card {
+    background: var(--gray);
+    padding: 2rem; position: relative; overflow: hidden;
+    border-top: 3px solid #a78bfa;
+  }
+  .op-card::before {
+    content: '"';
+    position: absolute; top: -0.5rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem;
+    color: rgba(255,255,255,0.04); line-height: 1;
+  }
+  .op-sport {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem; letter-spacing: 0.1em; color: var(--light); margin-bottom: 0.75rem;
+  }
+  .op-text { font-size: 0.88rem; color: #bbb; line-height: 1.7; }
+
+  /* ── UPCOMING ── */
+  .upcoming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; background: #111; }
+  .up-card {
+    background: var(--black); padding: 2rem;
+    display: flex; align-items: center; gap: 2rem;
+    border-left: 3px solid var(--yellow); position: relative; overflow: hidden;
+  }
+  .up-card::after {
+    content: 'PRÓXIMO';
+    position: absolute; right: -1rem; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em;
+    color: rgba(245,196,0,0.12);
+  }
+  .up-sport-label {
+    position: absolute; top: 1rem; right: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--yellow); border: 1px solid var(--yellow); padding: 0.2rem 0.55rem;
+  }
+  .up-matchup {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em;
+    color: var(--white); line-height: 1.1;
+    flex: 1;
+  }
+  .up-matchup .vs {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.15em; color: var(--yellow); display: block; margin: 0.2rem 0;
+  }
+  .up-meta {
+    margin-top: 0.6rem; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--light); text-transform: uppercase;
+  }
+  .up-preview { flex: 1.5; font-size: 0.84rem; color: #888; line-height: 1.65; }
+
+  /* ── SPORT PAGE HERO (mini) ── */
+  .sport-hero {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 3rem 2.5rem 2rem;
+    background: linear-gradient(to right, var(--gray) 0%, #0f0f0f 100%);
+    border-bottom: 1px solid #222;
+  }
+  .sport-hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .sport-hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--light); margin-top: 0.4rem;
+  }
+  .sport-hero-accent { font-size: 5rem; opacity: 0.08; line-height: 1; }
+
+  /* ── NBA COLOR ACCENTS ── */
+  .nba-accent { border-color: #e87722 !important; }
+  .nba-score { border-color: #e87722 !important; }
+  .nfl-accent { border-color: #6fa8dc !important; }
+  .futbol-accent { border-color: #4caf50 !important; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505; border-top: 2px solid var(--red);
+    padding: 3rem 2.5rem; display: flex;
+    justify-content: space-between; align-items: flex-start;
+    gap: 2rem; flex-wrap: wrap; margin-top: 5rem;
+  }
+  .ft-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 0.08em; }
+  .ft-logo span { color: var(--red); }
+  .ft-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--light); margin-top: 0.2rem; }
+  .ft-copy { font-size: 0.78rem; color: #444; align-self: flex-end; font-family: 'Barlow Condensed', sans-serif; }
+
+  /* ── SCROLL ANIM ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; height: auto; }
+    .hero-right { display: none; }
+    .grid-2, .grid-3, .upcoming-grid { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+    .tab-btn { padding: 0.8rem 1.2rem; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="logo">SPORT<span>Z</span></div>
+  <div class="header-right">
+    <div class="live-badge"><div class="live-dot"></div>En Vivo</div>
+  </div>
+</header>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>Francia 4-0 Ucrania — Clasificados al Mundial 2026</span>
+    <span>Inglaterra 2-0 Serbia — 7 de 7 victorias</span>
+    <span>OKC Thunder 125-124 Houston Rockets (2OT)</span>
+    <span>Eagles 10-7 Packers — Lambeau Field</span>
+    <span>Real Madrid 1-0 Juventus — Bellingham min. 57'</span>
+    <span>Monterrey vs América — Liga MX Jornada 5</span>
+    <span>Real Madrid vs Valencia — LaLiga Jornada 23</span>
+    <span>Francia 4-0 Ucrania — Clasificados al Mundial 2026</span>
+    <span>Inglaterra 2-0 Serbia — 7 de 7 victorias</span>
+    <span>OKC Thunder 125-124 Houston Rockets (2OT)</span>
+    <span>Eagles 10-7 Packers — Lambeau Field</span>
+    <span>Real Madrid 1-0 Juventus — Bellingham min. 57'</span>
+    <span>Monterrey vs América — Liga MX Jornada 5</span>
+    <span>Real Madrid vs Valencia — LaLiga Jornada 23</span>
+  </div>
+</div>
+
+<!-- ══ TAB NAVIGATION ══ -->
+<div class="tab-nav">
+  <button class="tab-btn active" data-tab="inicio">🏠 Inicio</button>
+  <button class="tab-btn" data-tab="futbol">⚽ Fútbol</button>
+  <button class="tab-btn" data-tab="nba">🏀 NBA</button>
+  <button class="tab-btn" data-tab="nfl">🏈 NFL</button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     TAB: INICIO
+════════════════════════════════════════════ -->
+<div class="tab-panel active" id="panel-inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Champions League · Nota Destacada</div>
+      <h1 class="hero-title">REAL MADRID <span class="hl">1</span><br>JUVENTUS <span class="hl">0</span></h1>
+      <p class="hero-desc">Jude Bellingham al 57' sentenció un partido dominado por el conjunto madridista. Los españoles resolvieron con calidad individual donde la Juventus no supo encontrar respuesta.</p>
+    </div>
+    <div class="hero-right">
+      <img src="https://media.gettyimages.com/id/2193042736/photo/jude-bellingham-of-real-madrid-scores-his-team-s-first-goal.jpg?s=2048x2048"
+           onerror="this.src='https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1400&q=80'"
+           alt="Bellingham Real Madrid vs Juventus">
+      <div class="score-badge"><small>Min. 57'</small>BELLINGHAM</div>
+    </div>
+  </div>
+
+  <!-- ÚLTIMAS NOTICIAS -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">ÚLTIMAS NOTICIAS</h2>
+    <span class="sec-tag">Todas las categorías</span>
+  </div>
+
+  <div class="grid-2 fade-in">
+
+    <!-- Francia -->
+    <article class="card span-2">
+      <div class="c-img tall">
+        <span class="sport-badge sb-futbol">⚽ Clasificatorias FIFA 2026</span>
+        <div class="c-score">4 — 0</div>
+        <img src="https://media.gettyimages.com/id/2183716726/photo/paris-france-november-13-kylian-mbappe-of-france-celebrates-with-teammates-after-scoring.jpg?s=2048x2048"
+             onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1400&q=80'"
+             alt="Francia vs Ucrania Mbappe">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Francia golea 4-0 a Ucrania y sella su boleto al Mundial 2026 con Mbappé como figura</h2>
+        <p class="c-text">En el Parc des Princes, Francia demostró su jerarquía con una actuación dominante. Kylian Mbappé anotó dos goles y dio una asistencia, llegando a 23 tantos con la selección. Michael Olise y Hugo Ekitiké completaron la goleada que certifica la clasificación para la Copa Mundial de la FIFA 2026.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">13 Nov 2025 · Parc des Princes, París</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- England -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-futbol">⚽ Clasificatorias FIFA 2026</span>
+        <div class="c-score">2 — 0</div>
+        <img src="https://i2-prod.mirror.co.uk/incoming/article34029875.ece/ALTERNATES/s1200d/0_England-v-Serbia-UEFA-European-Qualifying-Round-Group-C.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=80'"
+             alt="England vs Serbia">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Inglaterra: récord perfecto 7/7 con victoria sobre Serbia en Wembley</h2>
+        <p class="c-text">Saka al 28' y Eze al 90' sellaron el triunfo inglés. Serbia ve esfumarse sus esperanzas de playoff. Los Three Lions brillan con disciplina y solidez defensiva ejemplar.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">13 Nov 2025 · Wembley</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- OKC -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nba">🏀 NBA</span>
+        <div class="c-score nba-score" style="border-color:#e87722">125 — 124</div>
+        <img src="https://fadeawayworld.net/.image/ar_16:9%2Cc_fill%2Ccs_srgb%2Cfl_progressive%2Cq_auto:good%2Cw_1200/MTk5OTI3OTkxMTMxNjU2NzAy/okc-thunder.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?w=900&q=80'"
+             alt="OKC Thunder vs Houston Rockets">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">OKC Thunder sobrevive thriller (2OT) ante Houston 125-124</h2>
+        <p class="c-text">Sengun fue heroico con 39-11-7, pero los Rockets fallaron desde el triple (28%). SGA encestó los tiros libres decisivos para cerrar una batalla épica en el Paycom Center.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">21 Oct 2025 · Paycom Center</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Eagles -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 NFL</span>
+        <div class="c-score nfl-accent" style="border-color:#6fa8dc">10 — 7</div>
+        <img src="https://staticg.sportskeeda.com/editor/2025/11/5af54-17313574665386-1920.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80'"
+             alt="Eagles vs Packers Lambeau Field">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Eagles 10-7 sobre los Packers en Lambeau: la defensa, protagonista</h2>
+        <p class="c-text">Hurts conectó 36 yardas con Smith para el único TD. Green Bay falló un gol de campo de 64 yardas al expirar. Filadelfia lidera la NFC Este con marca 7-2.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">10 Nov 2025 · Lambeau Field</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Real Madrid vs Juventus -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-champ">⚽ Champions League</span>
+        <div class="c-score">1 — 0</div>
+        <img src="https://media.gettyimages.com/id/2193042736/photo/jude-bellingham-of-real-madrid-scores-his-team-s-first-goal.jpg?s=2048x2048"
+             onerror="this.src='https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=1200&q=80'"
+             alt="Real Madrid vs Juventus">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Real Madrid 1-0 Juventus: Bellingham decide con un gol al 57'</h2>
+        <p class="c-text">El Madrid dominó en posesión y ocasiones. Ancelotti mostró solidez táctica. Juventus se replegó sin encontrar respuesta ofensiva. Courtois, sólido en el arco blanco.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Champions League</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+  </div>
+</div><!-- /panel-inicio -->
+
+
+<!-- ════════════════════════════════════════════
+     TAB: FÚTBOL
+════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-futbol">
+
+  <div class="sport-hero">
+    <div>
+      <div class="sport-hero-title" style="color:#4caf50">FÚTBOL</div>
+      <div class="sport-hero-sub">Clasificatorias · LaLiga · Liga MX · Champions League</div>
+    </div>
+    <div class="sport-hero-accent">⚽</div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">RESULTADOS</h2>
+    <span class="sec-tag futbol">Informativo</span>
+  </div>
+
+  <div class="grid-2 fade-in">
+
+    <article class="card span-2">
+      <div class="c-img tall">
+        <span class="sport-badge sb-futbol">⚽ Clasificatorias FIFA 2026</span>
+        <div class="c-score">4 — 0</div>
+        <img src="https://media.gettyimages.com/id/2183716726/photo/paris-france-november-13-kylian-mbappe-of-france-celebrates-with-teammates-after-scoring.jpg?s=2048x2048"
+             onerror="this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1400&q=80'"
+             alt="Francia Ucrania">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Francia 4-0 Ucrania — Clasificados al Mundial 2026: Mbappé lidera la goleada</h2>
+        <p class="c-text">Kylian Mbappé anotó dos goles y brindó una asistencia en el Parc des Princes, llegando a 23 goles con Les Bleus. Michael Olise y Hugo Ekitiké completaron el marcador. Francia asegura formalmente su participación en la Copa Mundial de la FIFA 2026, demostrando una superioridad total sobre Ucrania que no pudo generar peligro real durante los 90 minutos.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">13 Nov 2025 · Parc des Princes, París</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-futbol">⚽ Clasificatorias FIFA 2026</span>
+        <div class="c-score">2 — 0</div>
+        <img src="https://i2-prod.mirror.co.uk/incoming/article34029875.ece/ALTERNATES/s1200d/0_England-v-Serbia-UEFA-European-Qualifying-Round-Group-C.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=80'"
+             alt="England Serbia">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Inglaterra 2-0 Serbia — Siete victorias en siete partidos en Wembley</h2>
+        <p class="c-text">Bukayo Saka (min. 28) y Eberechi Eze (min. 90) firmaron los goles ingleses. Los Three Lions mantienen un récord perfecto en la fase de clasificación, mientras Serbia queda prácticamente eliminada de los playoffs mundialistas.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">13 Nov 2025 · Wembley, Londres</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-champ">⚽ Champions League</span>
+        <div class="c-score">1 — 0</div>
+        <img src="https://media.gettyimages.com/id/2193042736/photo/jude-bellingham-of-real-madrid-scores-his-team-s-first-goal.jpg?s=2048x2048"
+             onerror="this.src='https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=900&q=80'"
+             alt="Real Madrid Juventus">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Real Madrid 1-0 Juventus — Bellingham al 57' sella la victoria madridista</h2>
+        <p class="c-text">El equipo de Ancelotti dominó con mayor posesión y ocasiones claras. Bellingham resolvió con calidad en el segundo tiempo. Courtois fue seguro en el arco. Juventus careció de profundidad ofensiva durante todo el encuentro.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Champions League</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Man City Carabao Cup -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge" style="background:#6ab0f5;color:#000;">🏆 Carabao Cup</span>
+        <div class="c-score">3 — 1</div>
+        <img src="https://sports2day.net/wp-content/uploads/2026/01/Manchester-City-Edges-Newcastle-in-Carabao-Cup-Semi-Finals.webp"
+             onerror="this.src='https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=900&q=80'"
+             alt="Manchester City vs Newcastle Carabao Cup">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Manchester City 3-1 Newcastle: pase a la final de la Carabao Cup con global 5-1</h2>
+        <p class="c-text">Doblete de Omar Marmoush y gol de Tijjani Reijnders en la vuelta de semifinales. El City de Guardiola enfrentará al Arsenal en Wembley el 22 de marzo de 2026 en busca del título.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2026 · Carabao Cup Semifinal</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Bayern vs PSG -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-champ">⚽ Champions League</span>
+        <div class="c-score">2 — 1</div>
+        <img src="https://static.cnnnews.fr/2025/09/psg-baviere.webp"
+             onerror="this.src='https://images.unsplash.com/photo-1518604666860-9ed391f76460?w=900&q=80'"
+             alt="Bayern Munich PSG Champions League">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Bayern 2-1 PSG con 10 jugadores: Luis Díaz, doblete; Dembélé sale lesionado</h2>
+        <p class="c-text">Luis Díaz marcó al 4' y al 32' para poner al Bayern con ventaja. Expulsado Díaz antes del descanso, el PSG reaccionó con un gol de João Neves al 74', pero no alcanzó. Dembélé, Balón de Oro, abandonó por molestias musculares limitando el ataque parisino.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025-26 · Champions League</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Barcelona vs Olympiacos -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-champ">⚽ Champions League</span>
+        <div class="c-score">6 — 1</div>
+        <img src="https://images2.minutemediacdn.com/image/upload/c_crop,w_3000,h_1688,x_0,y_104/c_fill,w_1440,ar_16:9,f_auto,q_auto,g_auto/images/GettyImages/mmsport/90min_es/01jhb2p1xafwne4bxy3p.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=80'"
+             alt="Barcelona Olympiacos Fermin Lopez">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Barcelona 6-1 Olympiacos: Fermín López con hat-trick, Rashford doblete y Yamal de penal</h2>
+        <p class="c-text">El Barça goleó al Olympiacos en Champions el 21 de octubre. Fermín López anotó tres goles, Marcus Rashford dos y Lamine Yamal completó la goleada desde los once metros. Dominio total en el segundo tiempo.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">21 Oct 2025 · Champions League</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Gilberto Mora -->
+    <article class="card span-2">
+      <div class="c-img tall">
+        <span class="sport-badge sb-futbol">⚽ Mundial Sub-20</span>
+        <img src="https://descubremex.com/wp-content/uploads/2025/09/Gilberto-Mora-la-joya-mexicana-del-mundial-Sub-20.webp"
+             onerror="this.src='https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=1400&q=80'"
+             alt="Gilberto Mora México Sub-20">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Gilberto Mora, 16 años: la joya del Sub-20 que enamora a PSG y Real Madrid</h2>
+        <p class="c-text">El joven delantero mexicano está viviendo el mejor fútbol de su vida en el Mundial Sub-20. La semana pasada anotó dos goles ante España para un empate 2-2 que dejó al mundo con la boca abierta. El PSG —actual campeón de la Champions— y el Real Madrid han manifestado interés en ficharlo.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Mundial Sub-20 · Selección Mexicana</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- PRÓXIMOS PARTIDOS -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">PRÓXIMOS PARTIDOS</h2>
+    <span class="sec-tag futbol">Previas</span>
+  </div>
+
+  <div class="upcoming-grid fade-in">
+    <div class="up-card">
+      <span class="up-sport-label">⚽ Liga MX</span>
+      <div class="up-matchup">
+        C.F. Monterrey
+        <span class="vs">VS</span>
+        Club América
+        <div class="up-meta">Sáb 7 Feb · Estadio BBVA</div>
+      </div>
+      <div class="up-preview">Partido atractivo entre dos de los equipos más competitivos del Apertura. Monterrey aprovecha su localía, América responde con su calidad en grandes escenarios.</div>
+    </div>
+    <div class="up-card">
+      <span class="up-sport-label">⚽ LaLiga</span>
+      <div class="up-matchup">
+        Real Madrid
+        <span class="vs">VS</span>
+        Valencia CF
+        <div class="up-meta">Dom 8 Feb · Estadio Mestalla</div>
+      </div>
+      <div class="up-preview">Mestalla siempre complica al Madrid. Valencia buscará imponer su intensidad ante un Real que necesita los puntos para el liderato de LaLiga.</div>
+    </div>
+  </div>
+
+  <!-- OPINIÓN -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">TRIBUNA DE OPINIÓN</h2>
+    <span class="sec-tag opinion">Análisis</span>
+  </div>
+
+  <div class="grid-2 fade-in">
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Clasificatorias</div>
+      <div class="op-sport">FRANCIA 4 — UCRANIA 0</div>
+      <p class="op-text">La actuación de Francia fue contundente y demuestra que cuando un equipo pone foco en eficiencia y calidad, los resultados pueden ser brillantes. Mbappé lideró con clase, y aunque Ucrania intentó resistir, careció de ideas para alterar el ritmo del juego. Este triunfo refuerza la posición de Francia como candidato serio al título mundial.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Clasificatorias</div>
+      <div class="op-sport">INGLATERRA 2 — SERBIA 0</div>
+      <p class="op-text">Inglaterra mostró profesionalismo y disciplina más que espectáculo. No fue un partido memorable en ritmo, pero cumplió el objetivo. Con un entrenador que aprovecha bien los cambios y un equipo que no se relaja pese a estar ya clasificado, Inglaterra reafirma su estatus de favorito para grandes cosas. Serbia queda con muchas preguntas sobre su futuro.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Champions League</div>
+      <div class="op-sport">REAL MADRID 1 — JUVENTUS 0</div>
+      <p class="op-text">La victoria consolida al Madrid como uno de los equipos más firmes del torneo. Bellingham volvió a ser decisivo y Courtois mostró seguridad. Juventus evidenció falta de ideas y profundidad en ataque. El resultado refleja la diferencia de ambición entre ambos equipos.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-previa" style="margin-bottom:0.5rem">Previa · LaLiga</div>
+      <div class="op-sport">REAL MADRID vs VALENCIA</div>
+      <p class="op-text">Jugar en Mestalla siempre representa un reto para cualquier equipo. El Real Madrid suele ser favorito, pero Valencia puede complicar el encuentro gracias a la presión de su estadio y a su estilo intenso. Si el equipo local logra imponer ritmo desde el inicio, podría poner en aprietos al conjunto madrileño.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Carabao Cup</div>
+      <div class="op-sport">MAN CITY 3 — NEWCASTLE 1 · GLOBAL 5-1</div>
+      <p class="op-text">La victoria del Manchester City sobre Newcastle no fue solo contundente, sino también una demostración de la profundidad de su plantel. Si bien el Newcastle buscó reaccionar, el poderoso inicio del City con goles tempraneros marcó la diferencia. La final contra el Arsenal en Wembley promete ser un duelo atractivo entre dos equipos ingleses con aspiraciones importantes.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Champions League</div>
+      <div class="op-sport">BAYERN 2 — PSG 1 · CON 10 JUGADORES</div>
+      <p class="op-text">El Bayern mostró una mentalidad muy sólida, incluso con un jugador menos. El PSG sigue siendo peligroso por su talento, pero necesita más consistencia para competir en la Champions. Este Bayern tiene carácter para ganar partidos clave incluso en desventaja numérica. PSG tiene jugadores de clase mundial, pero le falta un plan más estable para cerrar partidos importantes.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+    <div class="op-card">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Champions League</div>
+      <div class="op-sport">BARCELONA 6 — OLYMPIACOS 1</div>
+      <p class="op-text">El Barcelona aseguró muy buenos puntos en la Champions. Fermín López regresó de una lesión y metió 3 goles impresionantes. Si el Barça sigue jugando así, podría superar al Real Madrid en la liga. Fue impresionante el partido dado las lesiones que ha sufrido el equipo, como la de Lewandowski. El Barça se ve muy fuerte y creo que va a seguir jugando su mejor fútbol.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+    <div class="op-card" style="grid-column:span 2">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Mundial Sub-20</div>
+      <div class="op-sport">GILBERTO MORA · LA PROMESA MEXICANA</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Gilberto Mora está haciendo cosas increíbles para el país. Es una promesa para el fútbol mexicano y va a encajar perfectamente en la alineación de la selección. Llamar la atención de grandes clubes como PSG y Real Madrid es algo increíble, y más cuando tan solo tienes 16 años. No podría imaginarse a alguien mexicano con esa edad jugando en el Real Madrid — es algo verdaderamente increíble, algo que enseña el potencial de los jugadores mexicanos. Ojalá que Gilberto Mora siga dando todo en la cancha para que su carrera sea increíblemente exitosa.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+  </div>
+
+</div><!-- /panel-futbol -->
+
+
+<!-- ════════════════════════════════════════════
+     TAB: NBA
+════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-nba">
+
+  <div class="sport-hero">
+    <div>
+      <div class="sport-hero-title" style="color:#e87722">NBA</div>
+      <div class="sport-hero-sub">Basketball · Temporada 2025-26</div>
+    </div>
+    <div class="sport-hero-accent">🏀</div>
+  </div>
+
+  <div class="sec-hdr">
+    <h2 class="sec-title">RESULTADOS</h2>
+    <span class="sec-tag nba">Informativo</span>
+  </div>
+
+  <div class="grid-1 fade-in">
+    <article class="card">
+      <div class="c-img tall">
+        <span class="sport-badge sb-nba">🏀 NBA · Temporada Regular</span>
+        <div class="c-score" style="border-color:#e87722">125 — 124</div>
+        <img src="https://fadeawayworld.net/.image/ar_16:9%2Cc_fill%2Ccs_srgb%2Cfl_progressive%2Cq_auto:good%2Cw_1200/MTk5OTI3OTkxMTMxNjU2NzAy/okc-thunder.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1400&q=80'"
+             alt="OKC Thunder Houston Rockets">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Oklahoma City Thunder 125 — Houston Rockets 124 (2OT): Una batalla épica de inicio de temporada</h2>
+        <p class="c-text">En el Paycom Center, los Thunder necesitaron dos tiempos extra para superar a los Rockets en un partido que tuvo de todo. Alperen Sengun brilló con 39 puntos, 11 rebotes y 7 asistencias manteniendo a Houston en pelea hasta el final. Sin embargo, los Rockets fallaron en los momentos clave con un paupérrimo 28% desde el triple. Shai Gilgeous-Alexander fue el factor determinante, encestando los tiros libres finales que sellaron la victoria de Oklahoma City en un arranque de temporada intensísimo.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">21 Oct 2025 · Paycom Center, Oklahoma City</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Estadísticas destacadas -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">ESTADÍSTICAS DEL PARTIDO</h2>
+    <span class="sec-tag nba">Box Score</span>
+  </div>
+
+  <div style="padding: 2px; background: #111;">
+    <div style="background: var(--black); display: grid; grid-template-columns: 1fr 1fr; gap: 2px;">
+
+      <div style="background: var(--gray); padding: 2rem; border-top: 3px solid #e87722;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; color:#e87722; margin-bottom:1.2rem;">OKC THUNDER · VICTORIA</div>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2a2a2a; padding-bottom:0.6rem;">
+            <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:0.05em;">Shai Gilgeous-Alexander</span>
+            <span style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:#e87722;">FACTOR CLAVE</span>
+          </div>
+          <div style="font-size:0.84rem; color:#999; line-height:1.65;">Encestó los tiros libres decisivos en el último cuarto del segundo tiempo extra. Su liderazgo en los momentos de mayor presión fue determinante para la victoria de los Thunder.</div>
+        </div>
+      </div>
+
+      <div style="background: var(--gray); padding: 2rem; border-top: 3px solid #cc0000;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.08em; color:#cc4444; margin-bottom:1.2rem;">HOUSTON ROCKETS · DERROTA</div>
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #2a2a2a;">
+            <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700;">Alperen Sengun</span>
+            <span style="font-family:'Bebas Neue',sans-serif; color:var(--white);">39 PTS · 11 REB · 7 AST</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #2a2a2a;">
+            <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700;">Triples</span>
+            <span style="font-family:'Bebas Neue',sans-serif; color:#cc4444;">28% ACIERTO</span>
+          </div>
+          <div style="font-size:0.84rem; color:#999; margin-top:0.5rem;">Sengun fue espectacular pero insuficiente. Los Rockets fallaron en momentos críticos desde el perímetro y cometieron errores decisivos en los tiempos extras.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Opinión NBA -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">TRIBUNA DE OPINIÓN</h2>
+    <span class="sec-tag opinion">Análisis</span>
+  </div>
+
+  <div style="padding: 2px; background: #111;">
+    <div class="op-card" style="border-top-color:#e87722;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NBA</div>
+      <div class="op-sport">OKC THUNDER 125 — ROCKETS 124 (2OT)</div>
+      <p class="op-text" style="-webkit-line-clamp: unset; display:block;">El partido mostró que Oklahoma tiene la capacidad de resolver juegos muy cerrados, algo fundamental para un equipo que aspira a mantenerse entre los mejores del Oeste. El liderazgo de Gilgeous-Alexander fue clave para sostener al equipo en los momentos de mayor presión. Por su parte, Houston dejó sensaciones positivas a pesar de la derrota, ya que compitió hasta el final y mostró potencial ofensivo. Si logran mejorar su eficacia en tiros de tres puntos y reducir errores en momentos decisivos, podrían convertirse en un rival más peligroso durante la temporada.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+  </div>
+
+  <!-- Spurs vs Mavericks -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">MÁS NOTICIAS NBA</h2>
+    <span class="sec-tag nba">Informativo</span>
+  </div>
+
+  <div class="grid-1 fade-in">
+    <article class="card">
+      <div class="c-img tall">
+        <span class="sport-badge sb-nba">🏀 NBA · Apertura de Temporada</span>
+        <div class="c-score" style="border-color:#e87722">125 — 92</div>
+        <img src="https://cdn.nba.com/manage/2024/11/wembanyama-iso-111524-1568x882.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1400&q=80'"
+             alt="Victor Wembanyama Spurs vs Mavericks">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Spurs 125-92 Mavericks: Wembanyama descomunal con 40 puntos, 15 rebotes y 3 bloqueos en el debut de temporada</h2>
+        <p class="c-text">Los San Antonio Spurs dominaron de inicio a fin en Dallas. Victor Wembanyama fue absolutamente dominante, controlando el juego en ambas canastas. Los Mavericks nunca encontraron el ritmo y Cooper Flagg, el novato más esperado, tuvo una actuación discreta sin lograr impactar el partido. San Antonio muestra que esta temporada llegan con ambición de competir en serio.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · NBA · American Airlines Center, Dallas</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Opinión NBA Jerónimo -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">TRIBUNA · JERÓNIMO DÍAZ</h2>
+    <span class="sec-tag opinion">Análisis NBA</span>
+  </div>
+
+  <div style="padding: 2px; background: #111;">
+    <div class="op-card" style="border-top-color:#e87722;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NBA</div>
+      <div class="op-sport">SPURS 125 — MAVERICKS 92 · WEMBY DOMINA</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Wembanyama fue impresionante. Jugó con mucha energía, metió de todo y fue clave para que los Spurs ganaran tan fácil. Pero Flagg decepcionó: muchos esperaban verlo jugar muy bien, pero se vio perdido y sin confianza. En resumen, los Spurs se ven listos para grandes cosas esta temporada, mientras que los Mavericks tienen mucho que mejorar si quieren pelear por algo importante.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+  </div>
+
+</div><!-- /panel-nba -->
+
+
+<!-- ════════════════════════════════════════════
+     TAB: NFL
+════════════════════════════════════════════ -->
+<div class="tab-panel" id="panel-nfl">
+
+  <div class="sport-hero">
+    <div>
+      <div class="sport-hero-title" style="color:#6fa8dc">NFL</div>
+      <div class="sport-hero-sub">American Football · Temporada 2025</div>
+    </div>
+    <div class="sport-hero-accent">🏈</div>
+  </div>
+
+  <div class="sec-hdr">
+    <h2 class="sec-title">RESULTADOS</h2>
+    <span class="sec-tag nfl">Informativo</span>
+  </div>
+
+  <div class="grid-1 fade-in">
+    <article class="card">
+      <div class="c-img tall">
+        <span class="sport-badge sb-nfl">🏈 NFL · Semana 10</span>
+        <div class="c-score" style="border-color:#6fa8dc">10 — 7</div>
+        <img src="https://staticg.sportskeeda.com/editor/2025/11/5af54-17313574665386-1920.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1400&q=80'"
+             alt="Eagles vs Packers Lambeau">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Philadelphia Eagles 10 — Green Bay Packers 7: La defensa de Filadelfia impone su ley en Lambeau Field</h2>
+        <p class="c-text">Los Eagles ganaron en uno de los campos más difíciles de la NFL. El momento clave: un pase de 36 yardas de Jalen Hurts a DeVonta Smith que culminó en el único touchdown visitante. Green Bay respondió con una carrera de 6 yardas de Josh Jacobs, pero el intento de empate con un gol de campo de 64 yardas al expirar el tiempo falló. Con esta victoria, Philadelphia mejora a 7-2 y mantiene el liderato en la NFC Este, mientras Green Bay cae a 5-3-1 y retrocede en la NFC Norte.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">10 Nov 2025 · Lambeau Field, Green Bay, Wisconsin</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Fernando Oltra</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Super Bowl LX -->
+  <div class="grid-2 fade-in">
+    <article class="card span-2">
+      <div class="c-img tall">
+        <span class="sport-badge sb-nfl">🏈 SUPER BOWL LX</span>
+        <img src="https://www.scoopnest.com/files/b/1882478591929032985/img"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1400&q=80'"
+             alt="Super Bowl LX Patriots Seahawks Levis Stadium">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Super Bowl LX: New England Patriots vs Seattle Seahawks en Levi's Stadium — 8 de febrero de 2026</h2>
+        <p class="c-text">La gran final de la NFL se disputará el domingo 8 de febrero de 2026 en el Levi's Stadium de Santa Clara, California. El juego arranca ~18:30 h ET y se transmitirá por NBC y Peacock (en México con señal en español). Los Seahawks llegan como favoritos en apuestas con un ataque equilibrado y defensiva potente, mientras los Patriots apuestan por su sólida defensa para compensar sus debilidades ofensivas.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">8 Feb 2026 · Levi's Stadium, Santa Clara CA</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Chargers vs Steelers -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 NFL · Sunday Night Football</span>
+        <div class="c-score" style="border-color:#6fa8dc">25 — 10</div>
+        <img src="https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2025%2F1007%2Fr1438558_1296x729_16-9.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=900&q=80'"
+             alt="LA Chargers vs Pittsburgh Steelers">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">LA Chargers 25-10 sobre los Steelers: Herbert, Vidal y la historia de Keenan Allen</h2>
+        <p class="c-text">Los Chargers dominaron de principio a fin. Justin Herbert lanzó para 220 yardas y un TD; Kimani Vidal aportó 95 yardas terrestres y otro TD. Aaron Rodgers tuvo una noche complicada con dos intercepciones. Keenan Allen hizo historia alcanzando 956 recepciones, convirtiéndose en el líder histórico de recepciones de la franquicia.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Sunday Night Football</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">JP Camarena</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Placeholder balance -->
+    <div style="background:var(--black);padding:2rem;display:flex;align-items:center;justify-content:center;">
+      <div style="text-align:center;opacity:0.15;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:4rem;color:var(--white);">NFL</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.2em;color:var(--light);">MÁS CONTENIDO PRÓXIMAMENTE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standings snippet -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">POSICIONES NFC</h2>
+    <span class="sec-tag nfl">Tabla</span>
+  </div>
+
+  <div style="padding: 2px; background: #111;">
+    <div style="background: var(--black); display: grid; grid-template-columns: 1fr 1fr; gap: 2px;">
+
+      <div style="background: var(--gray); padding: 2rem; border-top: 3px solid #6fa8dc;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.1em; color:#6fa8dc; margin-bottom:1rem;">NFC ESTE</div>
+        <div style="display:flex; justify-content:space-between; padding:0.6rem 0; border-bottom:1px solid #2a2a2a;">
+          <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700; color:var(--yellow);">🦅 Philadelphia Eagles</span>
+          <span style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:var(--white);">7-2</span>
+        </div>
+        <div style="font-size:0.8rem; color:#666; margin-top:0.5rem; font-family:'Barlow Condensed',sans-serif; letter-spacing:0.05em;">LÍDERES DE DIVISIÓN</div>
+      </div>
+
+      <div style="background: var(--gray); padding: 2rem; border-top: 3px solid #4a5e36;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; letter-spacing:0.1em; color:#9dba72; margin-bottom:1rem;">NFC NORTE</div>
+        <div style="display:flex; justify-content:space-between; padding:0.6rem 0; border-bottom:1px solid #2a2a2a;">
+          <span style="font-family:'Barlow Condensed',sans-serif; font-weight:700; color:#aaa;">🧀 Green Bay Packers</span>
+          <span style="font-family:'Bebas Neue',sans-serif; font-size:1.1rem; color:#cc8844;">5-3-1</span>
+        </div>
+        <div style="font-size:0.8rem; color:#666; margin-top:0.5rem; font-family:'Barlow Condensed',sans-serif; letter-spacing:0.05em;">RETROCEDEN EN LA DIVISIÓN</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Opinión NFL -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">TRIBUNA DE OPINIÓN</h2>
+    <span class="sec-tag opinion">Análisis</span>
+  </div>
+
+  <div style="padding: 2px; background: #111;">
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NFL</div>
+      <div class="op-sport">EAGLES 10 — PACKERS 7 · LAMBEAU FIELD</div>
+      <p class="op-text" style="-webkit-line-clamp: unset; display:block;">La victoria de los Eagles sobre los Packers no es solo una victoria más: es una clara demostración de que el auténtico motor de un equipo puede ser la defensa. Mientras muchos se centran en los grandes números ofensivos, Philadelphia mostró que ganar a través de la contención, el control del error y el momento exacto puede definir una temporada. Green Bay, por su parte, queda en el limbo de la esperanza y la frustración. Hubo resistencia, hubo intentos, pero cuando verdaderamente importó —ese cuarto final decisivo— faltó creatividad ofensiva y contundencia. Más allá del marcador, este partido también reaviva preguntas sobre prioridades: ¿se debe apostar por las explosiones ofensivas o por el arte fino de evitar que el rival avance? En el caso de los Packers, parece que hace falta reenfocar —y rápido— antes de que los juegos cerrados se conviertan en derrotas cerradas. Los Eagles refuerzan la idea de que, cuando se dominan los fundamentos —tackleo, presión, disciplina—, los resultados aparecen. Este enfrentamiento es un recordatorio de que, en la NFL, muchas veces el silencio del rival es tan importante como los propios puntos.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Fernando Oltra</span></div>
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in" style="margin-top:2px;">
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Super Bowl LX</div>
+      <div class="op-sport">PATRIOTS vs SEAHAWKS · 8 FEB 2026</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">El Super Bowl LX promete ser un duelo interesante entre dos equipos con historias distintas: los Seahawks llegan con mayor favoritismo y solidez, mientras los Patriots buscan reafirmarse como contendientes. Aunque las casas de apuestas dan ventaja a Seattle, el espectáculo incluyendo el show de medio tiempo y la posibilidad de sorpresas hacen de este partido un evento imperdible. Este Super Bowl promete ser emocionante no solo por lo que representa en el campo, sino también por la proyección de jóvenes talentos y el impacto de decisiones estratégicas. Más allá de los pronósticos, tiene todos los ingredientes para convertirse en un clásico moderno de la NFL.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NFL</div>
+      <div class="op-sport">CHARGERS 25 — STEELERS 10</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Los Chargers mostraron que van por buen camino esta temporada. Su defensa jugó muy bien y su ofensiva fue ordenada y segura. Herbert no tuvo un partido espectacular, pero cumplió sin cometer errores. Vidal también destacó y se está convirtiendo en un corredor muy confiable. Keenan Allen hizo historia, lo que demuestra su importancia y liderazgo en el equipo. Los Steelers de Aaron Rodgers tuvieron un partido complicado y no se vieron como en anteriores actuaciones donde su defensiva había sido la estrella.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">JP Camarena</span></div>
+    </div>
+  </div>
+
+  <!-- ── NUEVAS NOTAS JERÓNIMO DÍAZ ── -->
+
+  <!-- Informativas nuevas NFL -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">MÁS NOTICIAS NFL</h2>
+    <span class="sec-tag nfl">Informativo</span>
+  </div>
+
+  <div class="grid-2 fade-in">
+
+    <!-- 49ers vs Rams -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 NFL · Tiempo Extra</span>
+        <div class="c-score" style="border-color:#6fa8dc">26 — 23</div>
+        <img src="https://s.yimg.com/ny/api/res/1.2/7SQ1b6tKUbq6nWQjf9Tkxg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD02NzU-/https://media.zenfs.com/en/ap.org/ab35a285f1ab8be7eabaa4e9bcbcd24a"
+             onerror="this.src='https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=900&q=80'"
+             alt="49ers vs Rams Mac Jones overtime">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">49ers 26-23 sobre los Rams en tiempo extra: Mac Jones brilla con 342 yardas</h2>
+        <p class="c-text">Mac Jones, sustituyendo a Purdy, completó 342 yardas y dos touchdowns con gran aplomo. Un fumble de Kyren Williams y una parada defensiva en cuarta oportunidad dentro de la yarda 11 sellaron la victoria de San Francisco. Los 49ers mejoran a 4-1; los Rams caen a 3-2.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · NFL Temporada Regular</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Kneeland -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 NFL · Noticia</span>
+        <img src="https://images.daznservices.com/di/library/DAZN_News/2/2c/marshawn-kneeland_1eikb1w94u7781epbkcr4qrjbq.jpg?t=-430677480"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80'"
+             alt="Marshawn Kneeland Dallas Cowboys">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info" style="color:#e05555;">Nota Informativa · Luto</div>
+        <h2 class="c-title">Fallece Marshawn Kneeland, promesa defensiva de los Cowboys, a los 23 años</h2>
+        <p class="c-text">El jugador defensivo de los Dallas Cowboys, recién seleccionado en el Draft de la NFL, murió en un accidente automovilístico. La NFL, su universidad Western Michigan y múltiples equipos expresaron sus condolencias. La policía local investiga las causas del accidente.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Dallas Cowboys · NFL</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Patriots vs Jets TNF -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 Thursday Night Football</span>
+        <div class="c-score" style="border-color:#6fa8dc">27 — 14</div>
+        <img src="https://static.www.nfl.com/image/private/t_editorial_landscape_12_desktop/league/y2r2pnlhbrb8bfkxb5ob"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80'"
+             alt="Patriots vs Jets Thursday Night Football">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Patriots 27-14 Jets: Henderson con hat-trick y Drake Maye imparable en el Thursday Night Football</h2>
+        <p class="c-text">TreVeyon Henderson anotó tres touchdowns (dos por tierra, uno por recepción) con 93 yardas totales. Drake Maye completó 25/34 para 281 yardas entre gritos de "MVP". Los Patriots alcanzan 8 victorias consecutivas y marca de 9-2, su mejor temporada desde 2021.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Thursday Night Football · NFL</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Jaire Alexander retiro -->
+    <article class="card">
+      <div class="c-img">
+        <span class="sport-badge sb-nfl">🏈 NFL · Retiro</span>
+        <img src="https://static.clubs.nfl.com/image/private/t_editorial_landscape_12_desktop/green-bay-packers/sxwkxlvmfkqkbtbm1hhw"
+             onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80'"
+             alt="Jaire Alexander Green Bay Packers retirement">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Jaire Alexander anuncia su retiro: adiós a uno de los esquineros más agresivos de la NFL</h2>
+        <p class="c-text">El cornerback de los Packers, conocido por su estilo intimidante y capacidad de marcar a los mejores receptores, pone fin a su carrera tras varias temporadas de alto nivel. Aficionados, excompañeros y analistas reaccionaron destacando su impacto defensivo y su liderazgo en el vestidor.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">2025 · Green Bay Packers · NFL</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+    <!-- Super Bowl LX resultado -->
+    <article class="card span-2">
+      <div class="c-img tall">
+        <span class="sport-badge sb-nfl">🏈 SUPER BOWL LX · RESULTADO FINAL</span>
+        <div class="c-score" style="border-color:#69be28">29 — 13</div>
+        <img src="https://cdn.vox-cdn.com/thumbor/7ORB-EBMUNTtWbBJ8RDHE4qHMvE=/0x0:5472x3648/1200x675/filters:focal(2299x1387:3173x2261)/cdn.vox-cdn.com/uploads/chorus_image/image/58363529/usa_today_11337665.0.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1566577739112-5180d4bf9390?w=1400&q=80'"
+             alt="Seahawks Super Bowl LX Champions 2026">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Seattle Seahawks 29-13: ¡Campeones del Super Bowl LX! Bad Bunny en el show de medio tiempo ante 125 millones de espectadores</h2>
+        <p class="c-text">Los Seahawks vencieron a los Patriots en el Levi's Stadium de Santa Clara el 8 de febrero de 2026, convirtiéndose en campeones de la NFL. El partido fue uno de los eventos más vistos de la historia con cerca de 125 millones de espectadores en EUA vía NBC y Telemundo. Bad Bunny encabezó el espectáculo de medio tiempo, amplificando el impacto del evento en redes sociales y plataformas digitales.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">8 Feb 2026 · Levi's Stadium, Santa Clara CA · Super Bowl LX</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- Olimpiadas Invierno -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">MÁS DEPORTES</h2>
+    <span class="sec-tag" style="color:#7cc8f0;border-color:#7cc8f0;">Olimpiadas · Invierno 2026</span>
+  </div>
+
+  <div class="grid-1 fade-in">
+    <article class="card">
+      <div class="c-img tall">
+        <span class="sport-badge" style="background:#1a5fa8;">❄️ Juegos Olímpicos de Invierno 2026</span>
+        <img src="https://images.daznservices.com/di/library/omnisport/6d/a8/ceremonia-apertura-juegos-olimpicos-invierno-milan-cortina-2026_1f3mn7e4t5rcx1ooovj1gfhm6s.jpg"
+             onerror="this.src='https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=1400&q=80'"
+             alt="Juegos Olimpicos Invierno 2026 Milan Cortina apertura">
+      </div>
+      <div class="c-body">
+        <div class="c-type t-info">Nota Informativa</div>
+        <h2 class="c-title">Juegos Olímpicos de Invierno 2026: Milán y Cortina d'Ampezzo dan inicio a una edición histórica con 2800 atletas de 92 países</h2>
+        <p class="c-text">Desde el 6 de febrero, Italia es el epicentro del deporte de invierno mundial. Más de 2800 atletas de 92 países compiten en 116 pruebas que van desde el esquí alpino hasta el patinaje artístico y el bobsleigh. La ceremonia de apertura combinó cultura, espectáculo y deporte, dando inicio a casi tres semanas de competencias que convierten esta edición en una de las más grandes de los últimos años.</p>
+      </div>
+      <div class="c-foot">
+        <span class="c-date">6 Feb 2026 · Milán y Cortina d'Ampezzo, Italia</span>
+        <div style="display:flex;align-items:center;gap:1rem;"><span class="c-author">Jerónimo Díaz</span><span class="c-arrow">→</span></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Opiniones Jerónimo Díaz NFL -->
+  <div class="sec-hdr">
+    <h2 class="sec-title">TRIBUNA · JERÓNIMO DÍAZ</h2>
+    <span class="sec-tag opinion">Análisis</span>
+  </div>
+
+  <div class="grid-2 fade-in">
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NFL</div>
+      <div class="op-sport">49ERS 26 — RAMS 23 (OT)</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">El partido entre 49ers y Rams fue emocionante, pero hubo dos cosas que llamaron mucho la atención. Primero, Mac Jones jugó de manera impresionante: a pesar de ser un reemplazo, mostró confianza y liderazgo, siendo clave para mantener el control del juego. Por otro lado, la derrota de los Rams estuvo marcada por decisiones y errores claves. El fumble de Kyren Williams y la decisión de Sean McVay de jugársela en cuarta oportunidad fueron determinantes. Esa jugada no funcionó y permitió que los 49ers aprovecharan la situación para ganar. En general, fue un partido emocionante donde la precisión de Jones y los errores de los Rams marcaron la diferencia.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+
+    <div class="op-card" style="border-top-color:#e05555;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem;color:#e05555;">Opinión · Luto NFL</div>
+      <div class="op-sport">MARSHAWN KNEELAND · IN MEMORIAM</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Es muy triste lo que pasó con Marshawn Kneeland. Era un jugador con mucho futuro, fuerte, disciplinado y muy querido por sus compañeros. Se notaba que tenía una gran carrera por delante en la NFL. Esta noticia duele porque, además de ser fan de los Cowboys, no te das cuenta de lo rápido que puede cambiar todo. No solo fue un gran deportista, sino también una persona joven con muchos sueños. Ojalá su familia y su equipo se encuentren bien, y que su recuerdo sirva para valorar más la vida y el esfuerzo que muchos atletas ponen en su camino.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · Thursday Night Football</div>
+      <div class="op-sport">PATRIOTS 27 — JETS 14 · HENDERSON MVP</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Después de ver el partido entre los Patriots y los Jets, lo que más emocionó fue ver a TreVeyon Henderson, uno de mis jugadores favoritos. Su actuación con tres touchdowns fue impresionante y confirmó lo especial que es. Cada vez que toca el balón parece que algo grande va a pasar, y en este juego lo demostró con sus carreras fuertes y esa recepción de anotación que fue clave. Me encanta su estilo: corre con explosividad, pero también con paciencia, y siempre encuentra maneras de romper tacleadas. Aunque los Patriots jugaron bien en general, Henderson fue la verdadera razón por la que valió la pena ver el partido. Su noche fue de esas que te recuerdan por qué disfrutas tanto este deporte.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+
+    <div class="op-card" style="border-top-color:#6fa8dc;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem">Opinión · NFL · Retiro</div>
+      <div class="op-sport">JAIRE ALEXANDER SE DESPIDE</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">La noticia del retiro de Jaire Alexander dejó realmente triste. Era uno de esos jugadores que hacía que un partido se sintiera distinto, alguien que siempre estaba cerca del balón y que nunca le tenía miedo a cubrir al mejor receptor del rival. Después de tantos años mostrando talento, carácter y consistencia, esperaba verlo seguir brillando varias temporadas más. Su estilo era único y cuando él estaba en el campo, la defensa siempre tenía una oportunidad. Ojalá que esta nueva etapa en su vida le traiga paz y satisfacción, pero como aficionado, se siente la tristeza de despedir a un jugador tan especial.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+
+    <div class="op-card" style="border-top-color:#69be28; grid-column:span 2;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem;color:#69be28;">Opinión · Super Bowl LX · Resultado</div>
+      <div class="op-sport">SEAHAWKS 29 — PATRIOTS 13 · CAMPEONES</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Ver el Super Bowl LX fue una de las experiencias deportivas más emocionantes del año. Sentí que no solo fue un gran partido, sino también un momento que reunió a millones de personas alrededor del fútbol americano y la cultura pop. La combinación del juego y el espectáculo hizo que todo valiera la pena. Ver a un equipo como los Seahawks ganar el trofeo Vince Lombardi recordó por qué la NFL es tan especial: las sorpresas de cada temporada. Disfruté cada segundo, desde el inicio del juego hasta el show de medio tiempo, y fue uno de esos eventos que te dejan con ganas de más.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+
+    <div class="op-card" style="border-top-color:#7cc8f0; grid-column:span 2;">
+      <div class="c-type t-opinion" style="margin-bottom:0.5rem;color:#7cc8f0;">Opinión · Juegos Olímpicos de Invierno 2026</div>
+      <div class="op-sport">MILÁN-CORTINA 2026 · UNA FIESTA GLOBAL</div>
+      <p class="op-text" style="-webkit-line-clamp:unset;display:block;">Los Juegos Olímpicos de Invierno 2026 están siendo una experiencia impresionante. Cada vez que veo una competencia pienso en la dedicación, el esfuerzo y el coraje que hacen falta para competir en deportes donde cada detalle puede cambiarlo todo. Lo que más llama la atención es cómo atletas de países muy distintos se reúnen para dar lo mejor de sí mismos en disciplinas tan especiales: desde el esquí hasta el patinaje o el bobsleigh. Eso recuerda lo que el deporte puede hacer: conectar culturas, inspirar a otros y entregar momentos inolvidables a quienes lo vemos desde casa.</p>
+      <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px solid #2a2a2a;"><span class="c-author">Jerónimo Díaz</span></div>
+    </div>
+  </div>
+
+</div><!-- /panel-nfl -->
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <div class="ft-logo">SPORT<span>Z</span></div>
+    <div class="ft-tag">El Juego en Tus Manos</div>
+  </div>
+  <div class="ft-copy">© 2025 SPORTZ · Fútbol · NBA · NFL · Todos los derechos reservados</div>
+</footer>
+
+<script>
+  // ── TAB SWITCHING ──
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + target).classList.add('active');
+      // trigger scroll animations for new panel
+      triggerVisible();
+    });
+  });
+
+  // ── SCROLL FADE-IN ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  function triggerVisible() {
+    document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+  }
+
+  // Also animate cards individually
+  document.querySelectorAll('.card, .op-card, .up-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = `opacity 0.45s ease ${i * 60}ms, transform 0.45s ease ${i * 60}ms`;
+    observer.observe(el);
+  });
+
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        cardObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  document.querySelectorAll('.card, .op-card, .up-card').forEach(el => cardObserver.observe(el));
+
+  triggerVisible();
+</script>
+</body>
+</html>
